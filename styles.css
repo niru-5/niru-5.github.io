@@ -86,6 +86,9 @@ nav { flex: 1; min-width: 0; }
 h1 { font-size: clamp(2rem, 6.2vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 22px; text-wrap: balance; }
 .lede { font-size: 1.05rem; color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
 .lede + .lede { margin-top: -14px; }
+.bullets { list-style: disc; margin: 0 0 16px; padding-left: 1.2em; color: var(--muted); }
+.bullets li { margin-bottom: 6px; }
+.bullets li::marker { color: var(--accent); }
 .portrait { margin: 0; justify-self: start; width: min(220px, 60%); }
 .portrait img {
   width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
