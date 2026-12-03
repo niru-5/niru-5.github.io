@@ -8,15 +8,15 @@ Single-page portfolio. Plain HTML/CSS/JS, no build step.
 - `main.js`: theme toggle, fade-in on scroll, lazy video autoplay.
 - `assets/`: replace these placeholder files, keeping the names:
   - `img/profile.jpg` (profile photo), `img/chess-poster.jpg` (video poster),
-    `img/esp32-v1.jpg`, `img/esp32-v2.jpg` (ESP32 iterations), `img/og-preview.png` (1200x630 social preview)
-  - `video/chess.mp4` (chess demo), `cv.pdf` (CV, copied from your resume build)
+    `img/rebot-poster.jpg` (reBot video poster), `img/esp32-v1.jpg`, `img/esp32-v2.jpg` (ESP32 iterations, cropped to ~6:5 landscape; they stack vertically), `img/og-preview.png` (1200x630 social preview)
+  - `video/chess.mp4` (chess demo), `video/rebot.mp4` (reBot bottle pick-and-place), `cv.pdf` (CV, copied from your resume build)
 
 ## Placeholders
 Search for `PLACEHOLDER` in `index.html`. Each is shown with a yellow highlight (class `ph`);
 remove the `ph` span when you fill it in. Email appears in two `mailto:` links, LinkedIn in two `href`s.
 
 ## Swap the video
-- Self-hosted: drop an H.264 `chess.mp4` into `assets/video/` (keep it small, ideally under ~10 MB). It loads
+- Self-hosted: drop an H.264 file into `assets/video/` (any `<video class="lazy-video" data-src=…>` is lazy-loaded) (keep it small, ideally under ~10 MB). It loads
   and plays muted when scrolled into view.
 - YouTube: delete the `<video>` in card 1 and uncomment the `<iframe>` block just below it, setting `VIDEO_ID`.
 

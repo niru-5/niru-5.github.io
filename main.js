@@ -28,9 +28,9 @@
     reveals.forEach(function (el) { ro.observe(el); });
   }
 
-  // ---- Lazy-load + autoplay-on-scroll for self-hosted video ----
-  var video = document.getElementById('chess-video');
-  if (video && hasIO) {
+  // ---- Lazy-load + autoplay-on-scroll for self-hosted videos ----
+  document.querySelectorAll('video.lazy-video').forEach(function (video) {
+    if (!hasIO) return;
     var loaded = false;
     var vo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -49,5 +49,5 @@
     // Controls let people play manually if autoplay is blocked or reduced motion is on
     if (reduce) video.controls = true;
     video.addEventListener('error', function () { video.removeAttribute('src'); });
-  }
+  });
 })();

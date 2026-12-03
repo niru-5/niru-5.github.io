@@ -38,7 +38,7 @@
       <a class="brand" href="#top" aria-label="Niranjan Kukkala, back to top">Niranjan K<span class="dot">.</span></a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="#why">Why me</a></li>
+          <li><a href="#why">What I do</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#patents">Patents</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -62,7 +62,8 @@
         <div class="hero-text">
           <p class="eyebrow">Robotics · Edge AI · Embedded</p>
           <h1>I make robot models run fast on the hardware they actually ship on.</h1>
-          <p class="lede">I'm Niranjan, an embedded and edge-AI engineer based in Belgium. I spent five years at CNH Industrial putting camera-based perception onto combine harvesters, and I hold an MSc in AI from KU Leuven. My work sits between the model and the metal: profiling, compressing and re-architecting models until they hit their latency budget on the compute the robot actually has.</p>
+          <p class="lede">I'm Niranjan, an embedded and edge-AI engineer based in Belgium with an MSc in AI from KU Leuven. For five years at CNH Industrial I put camera-based perception onto combine harvesters, where three vision applications share an 8 TOPS embedded module that has to run all day in dust, vibration and changing light, with no cloud to fall back on.</p>
+          <p class="lede">My work sits between the model and the metal. I pick the architecture with the target accelerator in mind, then quantize, prune and distill it, compile it with TensorRT or ONNX Runtime, and profile the whole pipeline on the device: camera capture, preprocessing, inference, post-processing and the message that goes back to the machine. Usually the milliseconds hide in memory copies, color conversion and I/O rather than in the network, so that's where I look first. The result is a model that meets its latency, memory and power budget on the compute the robot actually ships with.</p>
           <ul class="link-row">
             <li><a class="btn btn-primary" href="https://github.com/niru-5" rel="noopener">GitHub ↗</a></li>
             <li><a class="btn" href="https://www.linkedin.com/in/niranjan5/" rel="noopener">LinkedIn ↗</a></li>
@@ -82,20 +83,20 @@
          ============================================================ -->
     <section class="section reveal" id="why" aria-labelledby="why-h">
       <div class="wrap">
-        <p class="section-num">01 / Why I'm a fit for the robotics track</p>
+        <p class="section-num">01 / What I do</p>
         <h2 id="why-h">Your model works in the cloud. I'll make it work on the robot.</h2>
-        <p class="section-lede">At most robotics hackathons, the bottleneck isn't the idea. It's the moment a model that ran fine on a cloud GPU meets an onboard computer, a wobbly USB camera and a control loop that needs answers in milliseconds. That gap is where I've spent my career.</p>
+        <p class="section-lede">The hard part of shipping a robot model is rarely the training. It's the moment a model that ran fine on a cloud GPU meets an embedded computer with a fraction of the memory, a shared power budget, a camera on a long cable and a control loop that needs answers in milliseconds. That gap is where I've spent my career.</p>
 
         <div class="grid-4">
           <article class="card">
             <span class="card-idx">01</span>
             <h3>Edge deployment</h3>
-            <p>Quantization, pruning and knowledge distillation to fit models onto constrained compute, then TensorRT/ONNX for deployment. I profile the whole pipeline (capture → preprocess → inference → actuation), not just the forward pass.</p>
+            <p>INT8/FP16 quantization, pruning and knowledge distillation to fit models onto NPUs, embedded GPUs and microcontrollers, then TensorRT/ONNX Runtime for deployment. Several models share one accelerator, so I budget compute, memory and bandwidth across all of them, not one at a time.</p>
           </article>
           <article class="card">
             <span class="card-idx">02</span>
             <h3>Latency as a first-class metric</h3>
-            <p>I instrument end-to-end timing, find where the milliseconds actually go (often I/O and memory copies, not the network) and fix that.</p>
+            <p>I instrument end-to-end timing (capture → preprocess → inference → actuation) on the target device, find where the milliseconds actually go (often I/O and memory copies, not the network) and fix that. Determinism matters as much as the average.</p>
           </article>
           <article class="card">
             <span class="card-idx">03</span>
@@ -109,9 +110,6 @@
           </article>
         </div>
 
-        <aside class="callout" aria-label="Goal in Leukerbad">
-          <p><strong>My goal in Leukerbad:</strong> find the limits of the robot hardware itself. How high can the control rate go, how low can the latency get, and how small can the model be before task success drops? I want to leave with a demo that runs fully onboard and a clear number for how much headroom the hardware really had.</p>
-        </aside>
       </div>
     </section>
 
@@ -130,7 +128,7 @@
             <div class="project-media">
               <!-- OPTION A (default): self-hosted video. Put the file at assets/video/chess.mp4
                    and a poster at assets/img/chess-poster.jpg. -->
-              <video id="chess-video" muted playsinline loop preload="none"
+              <video class="lazy-video" id="chess-video" muted playsinline loop preload="none"
                      poster="assets/img/chess-poster.jpg"
                      data-src="assets/video/chess.mp4"
                      aria-label="Demo: SO-101 robot arm moving chess pieces"></video>
@@ -153,15 +151,38 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
+          <!-- Card 2: reBot pick-and-place with MuJoCo twin -->
+          <article class="project">
+            <div class="project-media">
+              <video class="lazy-video" muted playsinline loop preload="none"
+                     poster="assets/img/rebot-poster.jpg"
+                     data-src="assets/video/rebot.mp4"
+                     aria-label="Demo: reBot B601 arm picking up a bottle and placing it in a foam bin"></video>
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h3>reBot pick-and-place with a calibrated MuJoCo twin <span class="muted">(Hackathon)</span></h3>
+                <span class="metric-group"><span class="metric">Sim matched to 3 real cameras</span><span class="metric">ACT + SmolVLA at 30 Hz</span></span>
+              </div>
+              <p>Our team got a Seeed Studio reBot B601 arm with a soft Fin-Ray gripper to sort objects (bottles, cans, cups, keys) into a two-compartment foam bin. We built a MuJoCo replica of the real cell from measurements and photos: table, walls, bin, tape marks and the arm's mounting position, plus the same three cameras (corner, far and wrist), each calibrated against real frames so the simulated images line up with the real ones. All of the measurements live in one JSON file, so the teleop apps, the scripted <code>RealSetupEnv</code> API, the tests and the exports all build the same scene. Scanned objects are brought in as Gaussian splats.</p>
+              <p>On top of the twin, we teleoperated the arm with a Meta Quest in sim and on the real robot and recorded LeRobot datasets in the real arm's format. We then trained ACT from scratch and fine-tuned SmolVLA on Hugging Face Jobs, and ran a ROS 2 / MoveIt agent that plans picks from a VLM and mirrors the real arm in MuJoCo. In the video, the real arm moves a bottle into the bin.</p>
+              <ul class="chips" aria-label="Stack">
+                <li>MuJoCo</li><li>reBot B601</li><li>LeRobot</li><li>ACT</li><li>SmolVLA</li><li>ROS 2</li><li>MoveIt</li><li>Meta Quest teleop</li><li>Gaussian splats</li>
+              </ul>
+              <p class="learned"><span class="learned-label">What I learned</span> A simulator is only useful for data if its cameras see what the real ones see, so calibrate the sim cameras against real frames before recording anything in it.</p>
+              <a class="text-link" href="https://github.com/niru-5/steel_team" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
           <article class="project">
             <figure class="project-photo">
               <!-- Replace assets/img/esp32-v1.jpg and esp32-v2.jpg with your own photos -->
               <div class="photo-pair">
-                <img src="assets/img/esp32-v1.jpg" width="900" height="1195" loading="lazy" alt="First iteration: ESP32-S3 with camera and IMU board mounted on a 3D-printed bracket, wired with jumper cables">
-                <img src="assets/img/esp32-v2.jpg" width="900" height="1195" loading="lazy" alt="Second iteration: compact 3D-printed enclosure with camera lens, heatsink and external Wi-Fi antenna">
+                <img src="assets/img/esp32-v1.jpg" width="720" height="600" loading="lazy" alt="First iteration: ESP32-S3 with camera and IMU board mounted on a 3D-printed bracket, wired with jumper cables">
+                <img src="assets/img/esp32-v2.jpg" width="720" height="600" loading="lazy" alt="Second iteration: compact 3D-printed enclosure with camera lens, heatsink and external Wi-Fi antenna">
               </div>
-              <figcaption>First iteration (left) · second iteration (right)</figcaption>
+              <figcaption>First iteration (top) · second iteration (bottom)</figcaption>
             </figure>
             <div class="project-body">
               <div class="project-head">
@@ -177,7 +198,7 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
+          <!-- Card 4 -->
           <article class="project">
             <div class="project-body">
               <div class="project-head">
@@ -192,7 +213,7 @@
             </div>
           </article>
 
-          <!-- Card 4 -->
+          <!-- Card 5 -->
           <article class="project">
             <div class="project-body">
               <div class="project-head">
@@ -286,7 +307,7 @@
         <p class="section-num">05 / Toolkit</p>
         <h2 id="tk-h">Toolkit</h2>
         <dl class="toolkit">
-          <div><dt>Embedded</dt><dd><ul class="chips"><li>C</li><li>C++</li><li>FreeRTOS</li><li>ESP-IDF</li><li>CAN</li><li>Sensor bring-up</li><li>OTA</li><li>BLE</li></ul></dd></div>
+          <div><dt>Embedded</dt><dd><ul class="chips"><li>C</li><li>C++</li><li>FreeRTOS</li><li>ESP-IDF</li><li>CAN</li><li>OTA</li><li>BLE</li></ul></dd></div>
           <div><dt>Edge ML</dt><dd><ul class="chips"><li>TensorRT</li><li>ONNX</li><li>Quantization</li><li>Pruning</li><li>Knowledge distillation</li></ul></dd></div>
           <div><dt>Robotics</dt><dd><ul class="chips"><li>ROS 2</li><li>LeRobot</li><li>SO-101</li><li>MuJoCo</li></ul></dd></div>
           <div><dt>CV / ML</dt><dd><ul class="chips"><li>PyTorch</li><li>OpenCV</li><li>World models</li><li>VLA</li><li>VLM</li><li>YOLO</li><li>Object detection</li><li>Rotated-object detection</li><li>Segmentation</li><li>LiDAR object tracking</li></ul></dd></div>

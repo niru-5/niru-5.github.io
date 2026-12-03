@@ -85,6 +85,7 @@ nav { flex: 1; min-width: 0; }
 .eyebrow { font: 500 .8rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 18px; }
 h1 { font-size: clamp(2rem, 6.2vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 22px; text-wrap: balance; }
 .lede { font-size: 1.05rem; color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
+.lede + .lede { margin-top: -14px; }
 .portrait { margin: 0; justify-self: start; width: min(220px, 60%); }
 .portrait img {
   width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
@@ -120,12 +121,6 @@ h2 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); font-weight: 700; margin-bottom: 2
 .card h3 { font-size: 1.1rem; margin-bottom: 10px; }
 .card p { color: var(--muted); margin: 0; font-size: .96rem; }
 .card-idx { display: block; font: 500 .75rem var(--mono); color: var(--accent); margin-bottom: 12px; }
-
-.callout {
-  margin-top: 28px; padding: 22px 24px; background: var(--accent-soft);
-  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius);
-}
-.callout p { margin: 0; max-width: 78ch; }
 
 /* ---------- Projects ---------- */
 .projects { display: grid; gap: 22px; margin-top: 28px; }
@@ -174,9 +169,9 @@ h2 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); font-weight: 700; margin-bottom: 2
 /* Portrait chess video + two-up ESP32 photos */
 .project-feature .project-media { aspect-ratio: 478 / 850; max-height: 70vh; width: auto; margin: 0 auto; }
 .project-feature .project-media video { object-fit: contain; }
-.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 100%; }
+.photo-pair { display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 2px; height: 100%; }
 .photo-pair img { width: 100%; height: 100%; object-fit: cover; }
-.project-photo { aspect-ratio: 3 / 2; }
+.project-photo { aspect-ratio: 3 / 5; }
 .project-photo figcaption { background: rgba(0,0,0,.65); color: #fff; padding: 2px 8px; border-radius: 4px; font: 500 .72rem/1.6 var(--mono); }
 @media (min-width: 900px) {
   .project-feature { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
